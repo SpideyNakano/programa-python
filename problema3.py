@@ -21,14 +21,19 @@ def calcular_cantidad_pedir(stock_actual: int, stock_minimo: int) -> int:
 
 def mostrar_lista_reabastecimiento(inventario: list) -> None:
     """
-    Recorre la matriz de inventario y muestra el nombre de cada artículo
-    junto con la cantidad exacta que debe solicitarse.
+    Recorre la matriz de inventario y muestra el nombre de cada artículo,
+    su stock actual, su stock mínimo y la cantidad exacta a solicitar.
     """
     print("--- LISTA DE REABASTECIMIENTO DE INVENTARIO ---")
     for fila in inventario:
         _, nombre_articulo, stock_actual, stock_minimo = fila
         cantidad_a_pedir = calcular_cantidad_pedir(stock_actual, stock_minimo)
-        print(f"Artículo: {nombre_articulo} | Cantidad a pedir: {cantidad_a_pedir}")
+        print(
+            f"Artículo: {nombre_articulo} | "
+            f"Stock actual: {stock_actual} | "
+            f"Stock mínimo: {stock_minimo} | "
+            f"Cantidad a pedir: {cantidad_a_pedir}"
+        )
 
 
 def main() -> None:
@@ -46,3 +51,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    
